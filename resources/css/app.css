@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans:
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-script: 'Caveat', cursive;
+    --color-ink: #1a1f36;
+    --color-slate-brand: #464e73;
+    --color-slate-brand-hover: #353c5c;
+}
+
+@layer base {
+    html {
+        background-color: #ffffff;
+        color-scheme: light;
+    }
+}

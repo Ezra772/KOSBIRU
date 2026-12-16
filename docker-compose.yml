@@ -1,0 +1,76 @@
+services:
+    postgres:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: kosbiru
+            POSTGRES_USER: kosbiru
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-kosbiru-secret}
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U kosbiru']
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    redis:
+        image: redis:7-alpine
+        restart: unless-stopped
+        volumes:
+            - redisdata:/data
+
+    app:
+        build: .
+        restart: unless-stopped
+        ports:
+            - '${APP_PORT:-8000}:8000'
+        environment:
+            APP_NAME: 'Kos Biru'
+            APP_ENV: production
+            APP_DEBUG: 'false'
+            APP_URL: ${APP_URL:-http://localhost:8000}
+            APP_KEY: ${APP_KEY:?Set APP_KEY in .env}
+            DB_CONNECTION: postgres
+            DATABASE_URL: postgres://kosbiru:${DB_PASSWORD:-kosbiru-secret}@postgres:5432/kosbiru
+            REDIS_URL: redis://redis:6379
+            QUEUE_CONNECTION: redis
+            CACHE_STORE: redis
+            SESSION_DRIVER: database
+            FILESYSTEM_DISK: local
+        volumes:
+            - media_storage:/app/storage
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_started
+
+    worker:
+        build: .
+        restart: unless-stopped
+        command: ['kosbiru', 'queue:work', '--tries=3']
+        environment:
+            APP_NAME: 'Kos Biru'
+            APP_ENV: production
+            APP_DEBUG: 'false'
+            APP_URL: ${APP_URL:-http://localhost:8000}
+            APP_KEY: ${APP_KEY:?Set APP_KEY in .env}
+            DB_CONNECTION: postgres
+            DATABASE_URL: postgres://kosbiru:${DB_PASSWORD:-kosbiru-secret}@postgres:5432/kosbiru
+            REDIS_URL: redis://redis:6379
+            QUEUE_CONNECTION: redis
+            CACHE_STORE: redis
+            FILESYSTEM_DISK: local
+        volumes:
+            - media_storage:/app/storage
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_started
+
+volumes:
+    pgdata:
+    redisdata:
+    media_storage:
