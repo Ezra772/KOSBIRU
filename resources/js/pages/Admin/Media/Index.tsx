@@ -48,7 +48,7 @@ export default function AdminMediaIndex({ media, albums, filters }: Props) {
             params.q = next.q.trim();
         }
 
-        router.get('/admin/media', params, {
+        router.get('/kosbiru/admin/media', params, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -61,7 +61,7 @@ export default function AdminMediaIndex({ media, albums, filters }: Props) {
                 `Hapus permanen "${item.original_filename}"? File asli dan thumbnail di storage juga akan dihapus.`,
             )
         ) {
-            router.delete(`/admin/media/${item.id}`, { preserveScroll: true });
+            router.delete(`/kosbiru/admin/media/${item.id}`, { preserveScroll: true });
         }
     };
 
@@ -186,7 +186,7 @@ export default function AdminMediaIndex({ media, albums, filters }: Props) {
                                     )}
                                 </div>
 
-                                <Form action={`/admin/media/${item.id}`} method="patch" className="space-y-2.5">
+                                <Form action={`/kosbiru/admin/media/${item.id}`} method="patch" className="space-y-2.5">
                                     {({ processing }) => (
                                         <>
                                             <div>
@@ -239,7 +239,7 @@ export default function AdminMediaIndex({ media, albums, filters }: Props) {
                                                 <div className="flex items-center gap-1.5">
                                                     {item.processing_status === 'failed' && (
                                                         <Link
-                                                            href={`/admin/media/${item.id}/reprocess`}
+                                                            href={`/kosbiru/admin/media/${item.id}/reprocess`}
                                                             method="post"
                                                             as="button"
                                                             className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#244170] bg-[#102240] px-2.5 py-1.5 text-xs font-medium text-[#bae6fd] hover:border-[#38bdf8]"

@@ -38,7 +38,7 @@ export default function AlbumsIndex({ albums }: Props) {
                     {albums.map((album) => (
                         <Link
                             key={album.id}
-                            href={`/albums/${album.slug}`}
+                            href={`/kosbiru/albums/${album.slug}`}
                             prefetch
                             className="group overflow-hidden rounded-lg border border-[#eceef4] bg-white shadow-[0_4px_18px_-8px_rgba(26,31,54,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#cfd5e6] hover:shadow-[0_14px_30px_-10px_rgba(26,31,54,0.18)]"
                         >

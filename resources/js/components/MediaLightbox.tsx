@@ -109,7 +109,7 @@ export default function MediaLightbox({ items, activeIndex, allowDownload, onClo
                     <div className="flex items-center gap-2 text-xs text-[#8db0df]">
                         {item.album_slug && (
                             <Link
-                                href={`/albums/${item.album_slug}`}
+                                href={`/kosbiru/albums/${item.album_slug}`}
                                 onClick={onClose}
                                 className="truncate font-medium text-[#7dd3fc] hover:underline"
                             >

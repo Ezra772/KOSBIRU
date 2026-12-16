@@ -25,7 +25,7 @@ export default function AdminLogin() {
                     </div>
                 )}
 
-                <Form action="/admin/login" method="post" className="space-y-4">
+                <Form action="/kosbiru/admin/login" method="post" className="space-y-4">
                     {({ errors, processing }) => (
                         <>
                             <div>

@@ -16,7 +16,7 @@ export default function AdminAlbumsIndex({ albums }: Props) {
                 `Hapus album "${album.title}"? Seluruh foto dan video di dalamnya juga akan dihapus permanen.`,
             )
         ) {
-            router.delete(`/admin/albums/${album.id}`);
+            router.delete(`/kosbiru/admin/albums/${album.id}`);
         }
     };
 
@@ -29,7 +29,7 @@ export default function AdminAlbumsIndex({ albums }: Props) {
                         <h2 className="text-base font-semibold text-white">Buat Album Baru</h2>
                     </div>
 
-                    <Form action="/admin/albums" method="post" resetOnSuccess className="space-y-4">
+                    <Form action="/kosbiru/admin/albums" method="post" resetOnSuccess className="space-y-4">
                         {({ errors, processing }) => (
                             <>
                                 <div>
@@ -119,7 +119,7 @@ export default function AdminAlbumsIndex({ albums }: Props) {
                                     </div>
                                     <div className="min-w-0">
                                         <Link
-                                            href={`/admin/albums/${album.id}/edit`}
+                                            href={`/kosbiru/admin/albums/${album.id}/edit`}
                                             className="block truncate font-serif text-xl text-white hover:text-[#7dd3fc]"
                                         >
                                             {album.title}
@@ -139,7 +139,7 @@ export default function AdminAlbumsIndex({ albums }: Props) {
 
                                 <div className="flex items-center gap-2">
                                     <Link
-                                        href={`/admin/albums/${album.id}/edit`}
+                                        href={`/kosbiru/admin/albums/${album.id}/edit`}
                                         className="inline-flex items-center gap-1.5 rounded-xl border border-[#244170] bg-[#0f213d] px-3 py-1.5 text-xs font-medium text-[#dbeafe] transition-colors hover:border-[#38bdf8]"
                                     >
                                         <Pencil className="h-3.5 w-3.5" />

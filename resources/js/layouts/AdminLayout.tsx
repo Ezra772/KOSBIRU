@@ -16,10 +16,10 @@ export default function AdminLayout({ children, active, title }: Props) {
     const toast = page.flash?.toast;
 
     const navItems = [
-        { key: 'dashboard', label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-        { key: 'albums', label: 'Album', href: '/admin/albums', icon: FolderOpen },
-        { key: 'media', label: 'Media', href: '/admin/media', icon: Images },
-        { key: 'settings', label: 'Pengaturan', href: '/admin/settings', icon: Settings },
+        { key: 'dashboard', label: 'Dashboard', href: '/kosbiru/admin', icon: LayoutDashboard },
+        { key: 'albums', label: 'Album', href: '/kosbiru/admin/albums', icon: FolderOpen },
+        { key: 'media', label: 'Media', href: '/kosbiru/admin/media', icon: Images },
+        { key: 'settings', label: 'Pengaturan', href: '/kosbiru/admin/settings', icon: Settings },
     ] as const;
 
     return (
@@ -27,7 +27,7 @@ export default function AdminLayout({ children, active, title }: Props) {
             <header className="sticky top-0 z-30 border-b border-[#1c3157]/80 bg-[#07101f]/95 backdrop-blur-md">
                 <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
                     <div className="flex items-center gap-6">
-                        <Link href="/admin" className="flex items-center gap-2.5">
+                        <Link href="/kosbiru/admin" className="flex items-center gap-2.5">
                             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2a4a82] bg-[#0e1e38] text-[#38bdf8]">
                                 <Camera className="h-4 w-4" />
                             </span>
@@ -69,7 +69,7 @@ export default function AdminLayout({ children, active, title }: Props) {
                             <span>Galeri</span>
                         </Link>
                         <Link
-                            href="/admin/logout"
+                            href="/kosbiru/admin/logout"
                             method="post"
                             as="button"
                             className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#263d66] bg-[#0d1b33] px-2.5 py-1.5 text-xs font-medium text-[#cbd5e1] transition-colors hover:border-rose-500/50 hover:text-rose-200"

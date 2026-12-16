@@ -19,7 +19,7 @@ export default function AdminAlbumEdit({ album, items, all_albums }: Props) {
 
     const handleDeleteMedia = (item: AdminMediaSummary) => {
         if (window.confirm(`Hapus permanen "${item.original_filename}"?`)) {
-            router.delete(`/admin/media/${item.id}`, { preserveScroll: true });
+            router.delete(`/kosbiru/admin/media/${item.id}`, { preserveScroll: true });
         }
     };
 
@@ -27,13 +27,13 @@ export default function AdminAlbumEdit({ album, items, all_albums }: Props) {
         <AdminLayout active="albums" title={`Edit Album: ${album.title}`}>
             <div className="mb-4 flex items-center justify-between gap-3">
                 <Link
-                    href="/admin/albums"
+                    href="/kosbiru/admin/albums"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7dd3fc] hover:underline"
                 >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Kembali ke Daftar Album</span>
                 </Link>
-                <Link href={`/albums/${album.slug}`} className="text-xs font-medium text-[#9ec0ee] hover:text-white">
+                <Link href={`/kosbiru/albums/${album.slug}`} className="text-xs font-medium text-[#9ec0ee] hover:text-white">
                     Lihat halaman publik →
                 </Link>
             </div>
@@ -42,7 +42,7 @@ export default function AdminAlbumEdit({ album, items, all_albums }: Props) {
                 <section className="rounded-2xl border border-[#1a3159] bg-[#0a162b] p-5 lg:col-span-1">
                     <h2 className="mb-4 text-base font-semibold text-white">Informasi Album</h2>
 
-                    <Form action={`/admin/albums/${album.id}`} method="put" className="space-y-4">
+                    <Form action={`/kosbiru/admin/albums/${album.id}`} method="put" className="space-y-4">
                         {({ errors, processing }) => (
                             <>
                                 <div>
@@ -195,7 +195,7 @@ export default function AdminAlbumEdit({ album, items, all_albums }: Props) {
                                             </span>
                                         </div>
 
-                                        <Form action={`/admin/media/${item.id}`} method="patch" className="space-y-2">
+                                        <Form action={`/kosbiru/admin/media/${item.id}`} method="patch" className="space-y-2">
                                             {({ processing }) => (
                                                 <>
                                                     <input

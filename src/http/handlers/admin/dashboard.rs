@@ -101,7 +101,10 @@ pub async fn show() -> laravel::Result<Page> {
 
 pub fn to_admin_summary(item: MediaItem, album_titles: &HashMap<u64, String>) -> AdminMediaSummary {
     let id = item.id;
-    let thumb_url = item.thumbnail_path.as_ref().map(|_| format!("/media/{id}/thumb"));
+    let thumb_url = item
+        .thumbnail_path
+        .as_ref()
+        .map(|_| format!("/kosbiru/media/{id}/thumb"));
 
     AdminMediaSummary {
         id,
@@ -120,6 +123,6 @@ pub fn to_admin_summary(item: MediaItem, album_titles: &HashMap<u64, String>) ->
         taken_at: item.taken_at,
         created_at: item.created_at,
         thumb_url,
-        stream_url: format!("/media/{id}/stream"),
+        stream_url: format!("/kosbiru/media/{id}/stream"),
     }
 }

@@ -153,7 +153,7 @@ export default function GalleryIndex({
 
                         <div className="mt-5">
                             <Link
-                                href="/albums"
+                                href="/kosbiru/albums"
                                 prefetch
                                 className="inline-block rounded-sm bg-[#464e73] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#343b59]"
                             >

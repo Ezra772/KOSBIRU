@@ -147,8 +147,7 @@ pub async fn index(Query(filters): Query<GalleryFilters>) -> laravel::Result<Pag
     let highlights: Vec<PublicMediaItem> = {
         let mut photos = MediaItem::query()
             .filter(
-                MediaItem::processing_status.eq(ProcessingStatus::Ready)
-                    & MediaItem::media_type.eq(MediaType::Photo),
+                MediaItem::processing_status.eq(ProcessingStatus::Ready) & MediaItem::media_type.eq(MediaType::Photo),
             )
             .order_by(MediaItem::taken_at.desc())
             .order_by(MediaItem::created_at.desc())
@@ -260,7 +259,7 @@ pub async fn load_album_cards(include_empty: bool) -> laravel::Result<Vec<AlbumC
         }
 
         let cover_id = album.cover_media_id.or(fallback_id);
-        let cover_url = cover_id.map(|id| format!("/media/{id}/thumb"));
+        let cover_url = cover_id.map(|id| format!("/kosbiru/media/{id}/thumb"));
 
         cards.push(AlbumCard {
             id: album.id,
@@ -299,9 +298,9 @@ pub fn to_public_media(item: MediaItem, album_lookup: &HashMap<u64, (String, Str
         height: item.height,
         duration_sec: item.duration_sec,
         file_size: item.file_size,
-        thumb_url: format!("/media/{id}/thumb"),
-        stream_url: format!("/media/{id}/stream"),
-        download_original_url: format!("/media/{id}/download"),
-        download_compact_url: format!("/media/{id}/download?variant=display"),
+        thumb_url: format!("/kosbiru/media/{id}/thumb"),
+        stream_url: format!("/kosbiru/media/{id}/stream"),
+        download_original_url: format!("/kosbiru/media/{id}/download"),
+        download_compact_url: format!("/kosbiru/media/{id}/download?variant=display"),
     }
 }

@@ -44,7 +44,7 @@ export default function AdminDashboard({ stats, albums, recent_media }: Props) {
             <div className="mb-6 rounded-2xl border border-[#1a3159] bg-[#0a162b] p-5">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-sm font-semibold text-white">Status Antrean Media Engine (Rust)</h2>
-                    <Link href="/admin/media" className="text-xs font-medium text-[#7dd3fc] hover:underline">
+                    <Link href="/kosbiru/admin/media" className="text-xs font-medium text-[#7dd3fc] hover:underline">
                         Kelola semua media
                     </Link>
                 </div>
@@ -80,7 +80,7 @@ export default function AdminDashboard({ stats, albums, recent_media }: Props) {
             <section className="rounded-2xl border border-[#1a3159] bg-[#0a162b] p-5">
                 <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-base font-semibold text-white">Unggahan Terbaru</h2>
-                    <Link href="/admin/media" className="text-xs font-medium text-[#7dd3fc] hover:underline">
+                    <Link href="/kosbiru/admin/media" className="text-xs font-medium text-[#7dd3fc] hover:underline">
                         Lihat semua
                     </Link>
                 </div>
@@ -143,7 +143,7 @@ export default function AdminDashboard({ stats, albums, recent_media }: Props) {
                                         <td className="py-3 text-right">
                                             {item.processing_status === 'failed' && (
                                                 <Link
-                                                    href={`/admin/media/${item.id}/reprocess`}
+                                                    href={`/kosbiru/admin/media/${item.id}/reprocess`}
                                                     method="post"
                                                     as="button"
                                                     className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#244170] bg-[#102240] px-2.5 py-1 text-[11px] font-medium text-[#bae6fd] hover:border-[#38bdf8]"

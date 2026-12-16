@@ -119,7 +119,7 @@ function MediaCard({
 
             {showAlbumBadge && item.album_slug && (
                 <Link
-                    href={`/albums/${item.album_slug}`}
+                    href={`/kosbiru/albums/${item.album_slug}`}
                     className="absolute top-2 left-2 z-10 rounded bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-[#1a1f36] opacity-0 shadow-xs backdrop-blur-xs transition-opacity group-hover:opacity-100 hover:bg-white"
                 >
                     {item.album_title}

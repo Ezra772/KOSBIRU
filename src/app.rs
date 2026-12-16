@@ -36,6 +36,9 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, _| {
+            // Percaya proxy nginx lokal: X-Forwarded-Proto/Host ikut, sehingga
+            // redirect & inertia url lahir https (bukan http mixed-content).
+            middleware.trust_proxies(["127.0.0.1"]);
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests));
             });

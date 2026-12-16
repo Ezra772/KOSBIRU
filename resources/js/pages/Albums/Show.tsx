@@ -47,7 +47,7 @@ export default function AlbumShow({ album, media, filters, photo_count, video_co
             params.q = next.q.trim();
         }
 
-        router.get(`/albums/${album.slug}`, params, {
+        router.get(`/kosbiru/albums/${album.slug}`, params, {
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -58,7 +58,7 @@ export default function AlbumShow({ album, media, filters, photo_count, video_co
         <PublicLayout active="albums">
             <div className="mb-8 border-b border-[#eceef4] pb-6">
                 <Link
-                    href="/albums"
+                    href="/kosbiru/albums"
                     className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#464e73] hover:underline"
                 >
                     <ArrowLeft className="h-3.5 w-3.5" />

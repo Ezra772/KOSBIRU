@@ -284,7 +284,7 @@ function uploadSingle(
         formData.append('files[]', item.file);
 
         const xhr = new XMLHttpRequest();
-        xhr.open('POST', '/admin/media', true);
+        xhr.open('POST', '/kosbiru/admin/media', true);
         xhr.setRequestHeader('Accept', 'application/json');
         if (xsrf) {
             xhr.setRequestHeader('X-XSRF-TOKEN', xsrf);
@@ -323,7 +323,7 @@ async function uploadChunked(
         headers['X-XSRF-TOKEN'] = xsrf;
     }
 
-    const initResp = await fetch('/admin/uploads/init', {
+    const initResp = await fetch('/kosbiru/admin/uploads/init', {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -354,7 +354,7 @@ async function uploadChunked(
             chunkHeaders['X-XSRF-TOKEN'] = xsrf;
         }
 
-        const chunkResp = await fetch(`/admin/uploads/${upload_id}/chunk`, {
+        const chunkResp = await fetch(`/kosbiru/admin/uploads/${upload_id}/chunk`, {
             method: 'POST',
             headers: chunkHeaders,
             body: formData,
@@ -365,7 +365,7 @@ async function uploadChunked(
         onProgress(Math.round(((index + 1) / totalChunks) * 95));
     }
 
-    const completeResp = await fetch(`/admin/uploads/${upload_id}/complete`, {
+    const completeResp = await fetch(`/kosbiru/admin/uploads/${upload_id}/complete`, {
         method: 'POST',
         headers,
         body: JSON.stringify({

@@ -12,7 +12,7 @@ export default function AdminSettings({ settings }: Props) {
     return (
         <AdminLayout active="settings" title="Pengaturan Situs">
             <div className="max-w-2xl rounded-2xl border border-[#1a3159] bg-[#0a162b] p-6">
-                <Form action="/admin/settings" method="put" className="space-y-5">
+                <Form action="/kosbiru/admin/settings" method="put" className="space-y-5">
                     {({ errors, processing }) => (
                         <>
                             <div>

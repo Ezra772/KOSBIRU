@@ -38,7 +38,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                                 Cerita kami
                             </Link>
                             <Link
-                                href="/albums"
+                                href="/kosbiru/albums"
                                 prefetch
                                 className={`text-xs font-medium transition-colors ${
                                     active === 'albums'
@@ -72,14 +72,14 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
 
                         {auth.user?.is_admin ? (
                             <Link
-                                href="/admin"
+                                href="/kosbiru/admin"
                                 className="rounded-sm bg-[#464e73] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#343b59]"
                             >
                                 Dashboard
                             </Link>
                         ) : (
                             <Link
-                                href="/admin/login"
+                                href="/kosbiru/admin/login"
                                 className="rounded-sm bg-[#464e73] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#343b59]"
                             >
                                 Login Admin
@@ -96,7 +96,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                         Beranda
                     </Link>
                     <Link
-                        href="/albums"
+                        href="/kosbiru/albums"
                         className={`shrink-0 font-medium ${active === 'albums' ? 'text-[#464e73]' : 'text-[#5b6278]'}`}
                     >
                         Album
@@ -130,10 +130,10 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-[#7d8499] sm:flex-row sm:px-8">
                     <p>Arsip Kos Biru &bull; Khusus Circle Kita</p>
                     <div className="flex items-center gap-4">
-                        <Link href="/albums" className="hover:text-[#1a1f36]">
+                        <Link href="/kosbiru/albums" className="hover:text-[#1a1f36]">
                             Semua Album
                         </Link>
-                        <Link href={auth.user?.is_admin ? '/admin' : '/admin/login'} className="hover:text-[#1a1f36]">
+                        <Link href={auth.user?.is_admin ? '/kosbiru/admin' : '/kosbiru/admin/login'} className="hover:text-[#1a1f36]">
                             {auth.user?.is_admin ? 'Dashboard Admin' : 'Admin'}
                         </Link>
                     </div>
