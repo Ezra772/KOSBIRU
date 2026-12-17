@@ -81,7 +81,7 @@ export default function AdminLogin() {
                 </Form>
 
                 <div className="mt-6 border-t border-[#172b4d] pt-4 text-center">
-                    <Link href="/" className="text-xs text-[#7dd3fc] hover:underline">
+                    <Link href="/kosbiru/" className="text-xs text-[#7dd3fc] hover:underline">
                         Kembali ke Galeri Publik
                     </Link>
                 </div>

@@ -71,7 +71,7 @@ export default function GalleryIndex({
             params.q = next.q.trim();
         }
 
-        router.get('/', params, {
+        router.get('/kosbiru/', params, {
             preserveState: true,
             preserveScroll: true,
             replace: true,

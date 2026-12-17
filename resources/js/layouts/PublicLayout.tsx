@@ -20,7 +20,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
         <div className="flex min-h-screen flex-col bg-white text-[#1a1f36]">
             <header className="sticky top-0 z-30 border-b border-[#f0f2f7] bg-white/95 backdrop-blur-sm">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-                    <Link href="/" className="group flex shrink-0 items-center gap-2">
+                    <Link href="/kosbiru/" className="group flex shrink-0 items-center gap-2">
                         <span className="font-script text-[28px] leading-none font-semibold text-[#464e73] transition-colors group-hover:text-[#2f3654]">
                             {brandTitle}
                         </span>
@@ -32,7 +32,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                     <div className="flex items-center gap-5 sm:gap-7">
                         <nav className="hidden items-center gap-6 md:flex">
                             <Link
-                                href="/#tentang-circle"
+                                href="/kosbiru/#tentang-circle"
                                 className="text-xs font-medium text-[#2b3147] transition-colors hover:text-[#464e73]"
                             >
                                 Cerita kami
@@ -49,7 +49,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                                 Album
                             </Link>
                             <Link
-                                href="/?media_type=video#galeri"
+                                href="/kosbiru/?media_type=video#galeri"
                                 className={`text-xs font-medium transition-colors ${
                                     active === 'video'
                                         ? 'font-semibold text-[#464e73]'
@@ -59,7 +59,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                                 Video
                             </Link>
                             <Link
-                                href="/#galeri"
+                                href="/kosbiru/#galeri"
                                 className={`text-xs font-medium transition-colors ${
                                     active === 'gallery'
                                         ? 'font-semibold text-[#464e73]'
@@ -90,7 +90,7 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
 
                 <nav className="flex items-center justify-center gap-5 overflow-x-auto border-t border-[#f2f4f8] px-4 py-2 text-xs md:hidden">
                     <Link
-                        href="/"
+                        href="/kosbiru/"
                         className={`shrink-0 font-medium ${active === 'gallery' ? 'text-[#464e73]' : 'text-[#5b6278]'}`}
                     >
                         Beranda
@@ -102,12 +102,12 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                         Album
                     </Link>
                     <Link
-                        href="/?media_type=video#galeri"
+                        href="/kosbiru/?media_type=video#galeri"
                         className={`shrink-0 font-medium ${active === 'video' ? 'text-[#464e73]' : 'text-[#5b6278]'}`}
                     >
                         Video
                     </Link>
-                    <Link href="/#tentang-circle" className="shrink-0 font-medium text-[#5b6278]">
+                    <Link href="/kosbiru/#tentang-circle" className="shrink-0 font-medium text-[#5b6278]">
                         Cerita kami
                     </Link>
                 </nav>

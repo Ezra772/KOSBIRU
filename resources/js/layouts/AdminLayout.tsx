@@ -62,7 +62,7 @@ export default function AdminLayout({ children, active, title }: Props) {
                     <div className="flex items-center gap-2 sm:gap-3">
                         {auth.user && <span className="hidden text-xs text-[#7fa1d1] sm:inline">{auth.user.name}</span>}
                         <Link
-                            href="/"
+                            href="/kosbiru/"
                             className="inline-flex items-center gap-1.5 rounded-lg border border-[#1f3761] bg-[#0b172c] px-2.5 py-1.5 text-xs font-medium text-[#a5c0e8] transition-colors hover:border-[#38bdf8]/50 hover:text-white"
                         >
                             <ExternalLink className="h-3.5 w-3.5" />
