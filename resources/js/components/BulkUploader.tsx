@@ -109,6 +109,20 @@ export default function BulkUploader({ albums, defaultAlbumId }: Props) {
             </div>
 
             <div className="mb-4 grid gap-3 sm:grid-cols-2">
+                {!defaultAlbumId && albums.length === 0 && (
+                    <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-2.5">
+                        <p className="text-xs font-medium text-amber-300">
+                            Belum ada album. Buat album dulu sebelum mengunggah foto/video.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => router.visit('/kosbiru/admin/albums')}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-400/15 px-2.5 py-1 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-400/25"
+                        >
+                            Buat Album
+                        </button>
+                    </div>
+                )}
                 {!defaultAlbumId && (
                     <div>
                         <label htmlFor="upload-album" className="mb-1.5 block text-xs font-medium text-[#9cb8e3]">
