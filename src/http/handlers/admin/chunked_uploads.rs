@@ -4,6 +4,7 @@ use laravel::http::UploadedFile;
 use laravel::prelude::*;
 use laravel::storage;
 use laravel::str;
+use laravel::validation::invalid;
 use serde::{Deserialize, Serialize};
 use tokio::io::AsyncWriteExt;
 
@@ -25,7 +26,7 @@ pub struct InitChunkUpload {
     pub album_id: u64,
     #[validate(required, max_length(255))]
     pub filename: String,
-    #[validate(required, min_value(1))]
+    #[validate(required, min_value(1), max_value(2_147_483_648))]
     pub total_size: u64,
     #[validate(max_length(120))]
     pub mime_type: Option<String>,
@@ -54,6 +55,10 @@ pub async fn init(
     Valid(form): Valid<InitChunkUpload>,
 ) -> laravel::Result<Response> {
     user.authorize(MediaItemPolicy::manage, ()).await?;
+
+    if !actions::media::is_supported_media_meta(&form.filename, form.mime_type.as_deref()) {
+        invalid!(filename => "Format file tidak didukung. Unggah gambar atau video.");
+    }
 
     let upload_id = str::uuid7().to_string();
     let meta = ChunkUploadMeta {

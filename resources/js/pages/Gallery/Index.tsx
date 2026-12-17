@@ -1,6 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import MediaGrid from '../../components/MediaGrid';
 import MediaLightbox from '../../components/MediaLightbox';
@@ -48,6 +48,10 @@ export default function GalleryIndex({
     const [searchText, setSearchText] = useState(filters.q ?? '');
     const [lightboxItems, setLightboxItems] = useState<PublicMediaItem[]>(media.data);
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+    useEffect(() => {
+        setSearchText(filters.q ?? '');
+    }, [filters.q]);
 
     const applyFilters = (patch: Partial<GalleryFilters>) => {
         const next = {

@@ -5,8 +5,8 @@ use laravel::prelude::*;
 use laravel::routing::{Action, resource};
 
 use crate::http::handlers::admin::{
-    albums as admin_albums, auth as admin_auth, chunked_uploads, dashboard, media as admin_media, media_reprocesses,
-    settings,
+    admins as admin_admins, albums as admin_albums, auth as admin_auth, chunked_uploads, dashboard,
+    media as admin_media, media_reprocesses, settings,
 };
 use crate::http::handlers::{albums, gallery, media_files};
 use crate::http::middleware::ensure_admin;
@@ -56,6 +56,10 @@ pub fn routes(route: &mut Router) {
                     route
                         .post("/uploads/{upload_id}/complete", chunked_uploads::complete)
                         .middleware(Timeout::after(5.minutes()));
+
+                    route.get("/admins", admin_admins::index);
+                    route.post("/admins", admin_admins::store);
+                    route.delete("/admins/{user}", admin_admins::destroy);
 
                     route.get("/settings", settings::edit);
                     route.put("/settings", settings::update);

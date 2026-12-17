@@ -11,7 +11,7 @@ async fn public_gallery_renders_ready_media_and_albums(app: Application) -> lara
         .create()
         .await?;
 
-    let response = app.get("/").await;
+    let response = app.get("/kosbiru/").await;
 
     response
         .assert_ok()
@@ -47,7 +47,7 @@ async fn public_gallery_filters_by_type_and_search(app: Application) -> laravel:
         .create()
         .await?;
 
-    app.get("/?media_type=video")
+    app.get("/kosbiru/?media_type=video")
         .await
         .assert_ok()
         .assert_inertia()
@@ -59,7 +59,7 @@ async fn public_gallery_filters_by_type_and_search(app: Application) -> laravel:
             ids.contains(&video.id) && !ids.contains(&photo.id)
         });
 
-    app.get("/?q=sate")
+    app.get("/kosbiru/?q=sate")
         .await
         .assert_ok()
         .assert_inertia()
@@ -79,14 +79,14 @@ async fn public_albums_and_album_show_pages_render(app: Application) -> laravel:
     let album = Album::factory().create().await?;
     let item = MediaItem::factory().for_(MediaItem::album, &album).create().await?;
 
-    app.get("/albums")
+    app.get("/kosbiru/albums")
         .await
         .assert_ok()
         .assert_inertia()
         .component("Albums/Index")
         .has("albums");
 
-    app.get(format!("/albums/{}", album.slug))
+    app.get(format!("/kosbiru/albums/{}", album.slug))
         .await
         .assert_ok()
         .assert_inertia()
@@ -109,7 +109,7 @@ async fn public_gallery_honors_noindex_setting(app: Application) -> laravel::Res
     };
     settings.save().await?;
 
-    app.get("/")
+    app.get("/kosbiru/")
         .await
         .assert_ok()
         .assert_see(r#"name="robots" content="noindex, nofollow""#);

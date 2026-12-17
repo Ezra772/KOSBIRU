@@ -1,8 +1,10 @@
 use std::collections::HashMap;
 
+use laravel::http::StatusCode;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use laravel::time::civil::Date;
+use laravel::validation::{ValidRequest, invalid};
 
 use crate::actions;
 use crate::http::handlers::admin::dashboard::to_admin_summary;
@@ -39,15 +41,20 @@ pub async fn index() -> laravel::Result<Page> {
 
 pub async fn store(
     Authenticated(user): Authenticated<User>,
-    Valid(form): Valid<StoreAlbum>,
-) -> laravel::Result<Redirect> {
+    input: ValidRequest<StoreAlbum>,
+) -> laravel::Result<Response> {
     user.authorize(AlbumPolicy::manage, ()).await?;
 
+    let (form, request) = input.into_parts();
     let album = actions::albums::create(form.title, form.description, form.event_date).await?;
+
+    if request.wants_json() {
+        return Ok((StatusCode::CREATED, Json(serde_json::json!({ "album": album }))).into_response());
+    }
 
     inertia::flash("toast", format!("Album \"{}\" berhasil dibuat.", album.title))?;
 
-    Ok(redirect!(edit, &album))
+    Ok(redirect!(edit, &album).into_response())
 }
 
 pub async fn edit(album: Album) -> laravel::Result<Page> {
@@ -75,6 +82,17 @@ pub async fn edit(album: Album) -> laravel::Result<Page> {
 }
 
 pub async fn update(album: Album, Valid(form): Valid<UpdateAlbum>) -> laravel::Result<Redirect> {
+    if let Some(cover_id) = form.cover_media_id {
+        let belongs_to_album = MediaItem::query()
+            .filter(MediaItem::id.eq(cover_id) & MediaItem::album_id.eq(album.id))
+            .exists()
+            .await?;
+
+        if !belongs_to_album {
+            invalid!(cover_media_id => "Media sampul harus berasal dari album ini.");
+        }
+    }
+
     let updated = actions::albums::update_album(
         album,
         form.title,

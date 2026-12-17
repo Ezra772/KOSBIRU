@@ -133,7 +133,10 @@ export default function PublicLayout({ children, active = 'gallery' }: Props) {
                         <Link href="/kosbiru/albums" className="hover:text-[#1a1f36]">
                             Semua Album
                         </Link>
-                        <Link href={auth.user?.is_admin ? '/kosbiru/admin' : '/kosbiru/admin/login'} className="hover:text-[#1a1f36]">
+                        <Link
+                            href={auth.user?.is_admin ? '/kosbiru/admin' : '/kosbiru/admin/login'}
+                            className="hover:text-[#1a1f36]"
+                        >
                             {auth.user?.is_admin ? 'Dashboard Admin' : 'Admin'}
                         </Link>
                     </div>

@@ -1,3 +1,4 @@
+pub mod admins;
 pub mod albums;
 pub mod auth;
 pub mod chunked_uploads;

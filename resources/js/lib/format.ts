@@ -62,3 +62,24 @@ export function getXsrfToken(): string | null {
     const match = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
     return match ? decodeURIComponent(match[1]) : null;
 }
+
+export function getCsrfToken(): string | null {
+    if (typeof document === 'undefined') {
+        return null;
+    }
+    return document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content || null;
+}
+
+export function getCsrfHeaders(): Record<string, string> {
+    const xsrfToken = getXsrfToken();
+    if (xsrfToken) {
+        return { 'X-XSRF-TOKEN': xsrfToken };
+    }
+
+    const csrfToken = getCsrfToken();
+    if (csrfToken) {
+        return { 'X-CSRF-TOKEN': csrfToken };
+    }
+
+    return {};
+}

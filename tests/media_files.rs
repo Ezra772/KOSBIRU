@@ -12,7 +12,7 @@ async fn media_stream_supports_range_requests_and_blocks_pending(app: Applicatio
         .pending()
         .create()
         .await?;
-    app.get(format!("/media/{}/stream", pending.id))
+    app.get(format!("/kosbiru/media/{}/stream", pending.id))
         .await
         .assert_not_found();
 
@@ -25,7 +25,7 @@ async fn media_stream_supports_range_requests_and_blocks_pending(app: Applicatio
     disk.put(display, b"0123456789abcdef").await?;
 
     let range_resp = app
-        .get(format!("/media/{}/stream", ready.id))
+        .get(format!("/kosbiru/media/{}/stream", ready.id))
         .header("range", "bytes=0-4")
         .await;
 
@@ -55,20 +55,24 @@ async fn media_download_respects_allow_download_setting(app: Application) -> lar
     };
     settings.save().await?;
 
-    let orig = app.get(format!("/media/{}/download", item.id)).await;
+    let orig = app.get(format!("/kosbiru/media/{}/download", item.id)).await;
     orig.assert_ok();
     assert_eq!(orig.text(), "original-bytes");
 
-    let compact = app.get(format!("/media/{}/download?variant=display", item.id)).await;
+    let compact = app
+        .get(format!("/kosbiru/media/{}/download?variant=display", item.id))
+        .await;
     compact.assert_ok();
     assert_eq!(compact.text(), "compact-bytes");
 
     settings.allow_download = false;
     settings.save().await?;
 
-    app.get(format!("/media/{}/download", item.id)).await.assert_forbidden();
+    app.get(format!("/kosbiru/media/{}/download", item.id))
+        .await
+        .assert_forbidden();
 
-    app.get(format!("/media/{}/download", item.id))
+    app.get(format!("/kosbiru/media/{}/download", item.id))
         .acting_as(&admin)
         .await
         .assert_ok();

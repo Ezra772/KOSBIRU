@@ -66,8 +66,12 @@ pub async fn ingest_local_file(
 
     let media_type = if is_video_ext(&ext) || mime_type.as_deref().is_some_and(|m| m.starts_with("video/")) {
         MediaType::Video
-    } else {
+    } else if is_image_ext(&ext) || mime_type.as_deref().is_some_and(|m| m.starts_with("image/")) {
         MediaType::Photo
+    } else {
+        return Err(laravel::Error::msg(
+            "Unsupported media format; upload an image or video.",
+        ));
     };
 
     let original_path = format!("originals/{}.{}", str::uuid7(), ext);
@@ -557,6 +561,17 @@ fn detect_media_type(file: &UploadedFile) -> laravel::Result<MediaType> {
     Err(laravel::Error::msg(
         "Unsupported media format; upload an image or video.",
     ))
+}
+
+pub fn is_supported_media_meta(filename: &str, mime_type: Option<&str>) -> bool {
+    if mime_type.is_some_and(|m| m.starts_with("image/") || m.starts_with("video/")) {
+        return true;
+    }
+
+    Path::new(filename)
+        .extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|ext| is_image_ext(ext) || is_video_ext(ext))
 }
 
 fn is_video_ext(ext: &str) -> bool {

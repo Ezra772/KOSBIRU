@@ -10,15 +10,15 @@ interface Props {
 
 export default function AdminSettings({ settings }: Props) {
     return (
-        <AdminLayout active="settings" title="Pengaturan Situs">
-            <div className="max-w-2xl rounded-2xl border border-[#1a3159] bg-[#0a162b] p-6">
+        <AdminLayout active="settings" subtitle="Konfigurasi galeri" title="Pengaturan Situs">
+            <div className="max-w-2xl rounded-xl border border-[#e5e8f0] bg-white p-6 shadow-[0_2px_12px_rgba(26,31,54,0.04)]">
                 <Form action="/kosbiru/admin/settings" method="put" className="space-y-5">
                     {({ errors, processing }) => (
                         <>
                             <div>
                                 <label
                                     htmlFor="welcome_title"
-                                    className="mb-1.5 block text-xs font-medium text-[#9cb8e3]"
+                                    className="mb-1.5 block text-xs font-semibold text-[#4a5168]"
                                 >
                                     Judul Beranda
                                 </label>
@@ -28,17 +28,17 @@ export default function AdminSettings({ settings }: Props) {
                                     type="text"
                                     required
                                     defaultValue={settings.welcome_title}
-                                    className="w-full rounded-xl border border-[#203a66] bg-[#061021] px-3.5 py-2.5 text-sm text-white focus:border-[#38bdf8] focus:outline-none"
+                                    className="w-full rounded-lg border border-[#dce0ec] bg-white px-3.5 py-2.5 text-sm text-[#1a1f36] focus:border-[#464e73] focus:outline-none"
                                 />
                                 {errors.welcome_title && (
-                                    <p className="mt-1 text-xs text-rose-400">{errors.welcome_title}</p>
+                                    <p className="mt-1 text-xs font-medium text-rose-600">{errors.welcome_title}</p>
                                 )}
                             </div>
 
                             <div>
                                 <label
                                     htmlFor="welcome_text"
-                                    className="mb-1.5 block text-xs font-medium text-[#9cb8e3]"
+                                    className="mb-1.5 block text-xs font-semibold text-[#4a5168]"
                                 >
                                     Teks Sambutan Beranda
                                 </label>
@@ -48,46 +48,46 @@ export default function AdminSettings({ settings }: Props) {
                                     rows={3}
                                     required
                                     defaultValue={settings.welcome_text}
-                                    className="w-full rounded-xl border border-[#203a66] bg-[#061021] px-3.5 py-2.5 text-sm text-white focus:border-[#38bdf8] focus:outline-none"
+                                    className="w-full rounded-lg border border-[#dce0ec] bg-white px-3.5 py-2.5 text-sm text-[#1a1f36] focus:border-[#464e73] focus:outline-none"
                                 />
                                 {errors.welcome_text && (
-                                    <p className="mt-1 text-xs text-rose-400">{errors.welcome_text}</p>
+                                    <p className="mt-1 text-xs font-medium text-rose-600">{errors.welcome_text}</p>
                                 )}
                             </div>
 
-                            <div className="space-y-3 rounded-xl border border-[#182e54] bg-[#071122] p-4">
+                            <div className="space-y-3 rounded-lg border border-[#e6e9f2] bg-[#fafbfe] p-4">
                                 <label className="flex cursor-pointer items-start gap-3">
                                     <input
                                         type="checkbox"
                                         name="allow_download"
                                         defaultChecked={settings.allow_download}
-                                        className="mt-0.5 h-4 w-4 rounded border-[#27467a] bg-[#061021] text-[#2563eb]"
+                                        className="mt-0.5 h-4 w-4 rounded border-[#cfd5e6] text-[#464e73] focus:ring-[#464e73]"
                                     />
                                     <div>
-                                        <span className="block text-sm font-medium text-white">
+                                        <span className="block text-sm font-semibold text-[#1a1f36]">
                                             Izinkan Pengunjung Mengunduh Foto &amp; Video
                                         </span>
-                                        <span className="text-xs text-[#7e9cc7]">
+                                        <span className="text-xs text-[#7c8399]">
                                             Jika dimatikan, tombol unduh hanya tersedia untuk Admin.
                                         </span>
                                     </div>
                                 </label>
 
-                                <label className="flex cursor-pointer items-start gap-3 border-t border-[#142747] pt-3">
+                                <label className="flex cursor-pointer items-start gap-3 border-t border-[#e6e9f2] pt-3">
                                     <input
                                         type="checkbox"
                                         name="allow_indexing"
                                         defaultChecked={settings.allow_indexing}
-                                        className="mt-0.5 h-4 w-4 rounded border-[#27467a] bg-[#061021] text-[#2563eb]"
+                                        className="mt-0.5 h-4 w-4 rounded border-[#cfd5e6] text-[#464e73] focus:ring-[#464e73]"
                                     />
                                     <div>
-                                        <span className="block text-sm font-medium text-white">
+                                        <span className="block text-sm font-semibold text-[#1a1f36]">
                                             Izinkan Mesin Pencari Mengindeks Galeri
                                         </span>
-                                        <span className="text-xs text-[#7e9cc7]">
+                                        <span className="text-xs text-[#7c8399]">
                                             Matikan opsi ini untuk menyisipkan meta tag{' '}
-                                            <code className="text-[#7dd3fc]">noindex</code> agar galeri tidak muncul di
-                                            Google.
+                                            <code className="rounded bg-[#eef0f6] px-1 text-[#464e73]">noindex</code>{' '}
+                                            agar galeri tidak muncul di Google.
                                         </span>
                                     </div>
                                 </label>
@@ -96,7 +96,7 @@ export default function AdminSettings({ settings }: Props) {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2563eb] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-50"
+                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#464e73] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#353c5c] disabled:opacity-50"
                             >
                                 <Save className="h-4 w-4" />
                                 <span>{processing ? 'Menyimpan...' : 'Simpan Pengaturan'}</span>

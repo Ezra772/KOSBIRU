@@ -1,5 +1,8 @@
+use std::io::Cursor;
+
 use app::jobs::ProcessMediaItem;
 use app::models::{Album, MediaItem, ProcessingStatus, SiteSettings, User};
+use image::{DynamicImage, ImageFormat};
 use laravel::http::client::Attachment;
 use laravel::testing::prelude::*;
 use laravel::{queue, storage};
@@ -12,7 +15,7 @@ async fn admin_can_bulk_upload_photos_and_queue_processing(app: Application) -> 
     let album = Album::factory().create().await?;
 
     let response = app
-        .post("/admin/media")
+        .post("/kosbiru/admin/media")
         .acting_as(&admin)
         .attach("files[]", Attachment::fake_image("foto1.png", 120, 80))
         .attach("files[]", Attachment::fake_image("foto2.png", 80, 120))
@@ -40,6 +43,47 @@ async fn admin_can_bulk_upload_photos_and_queue_processing(app: Application) -> 
 }
 
 #[laravel::test]
+async fn admin_can_create_album_via_json_and_upload_jpeg_photo(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let queue = queue::fake();
+    let admin = User::factory().admin().create().await?;
+
+    let album_resp = app
+        .post("/kosbiru/admin/albums")
+        .acting_as(&admin)
+        .header("Accept", "application/json")
+        .json(json!({ "title": "Bakar-Bakar Kos" }))
+        .await;
+    album_resp.assert_created();
+    let album_json: serde_json::Value = serde_json::from_str(&album_resp.text())?;
+    let album_id = album_json["album"]["id"].as_u64().unwrap();
+
+    let mut jpeg_bytes = Vec::new();
+    DynamicImage::new_rgb8(160, 120)
+        .write_to(&mut Cursor::new(&mut jpeg_bytes), ImageFormat::Jpeg)
+        .unwrap();
+
+    let upload_resp = app
+        .post("/kosbiru/admin/media")
+        .acting_as(&admin)
+        .header("Accept", "application/json")
+        .attach("files[]", Attachment::from_data(jpeg_bytes, "aasdad.jpeg"))
+        .form([
+            ("album_id", album_id.to_string()),
+            ("caption", "Bakar-Bakar Sebelum Pulang".to_owned()),
+        ])
+        .await;
+
+    upload_resp.assert_ok();
+    let upload_json: serde_json::Value = serde_json::from_str(&upload_resp.text())?;
+    assert_eq!(upload_json["uploaded"].as_u64(), Some(1));
+    let item_id = upload_json["items"][0]["id"].as_u64().unwrap();
+    queue.assert_pushed_where::<ProcessMediaItem>(move |job| job.media_item_id == item_id);
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Application) -> laravel::Result<()> {
     let disk = storage::fake("local")?;
     let queue = queue::fake();
@@ -47,8 +91,21 @@ async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Applicatio
     let album_a = Album::factory().create().await?;
     let album_b = Album::factory().create().await?;
 
+    app.post("/kosbiru/admin/uploads/init")
+        .acting_as(&admin)
+        .header("Accept", "application/json")
+        .json(json!({
+            "album_id": album_a.id,
+            "filename": "payload.exe",
+            "total_size": 100,
+            "mime_type": "application/octet-stream",
+        }))
+        .await
+        .assert_status(422)
+        .assert_invalid(&["filename"]);
+
     let init = app
-        .post("/admin/uploads/init")
+        .post("/kosbiru/admin/uploads/init")
         .acting_as(&admin)
         .json(json!({
             "album_id": album_a.id,
@@ -61,14 +118,14 @@ async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Applicatio
     let init_json: serde_json::Value = serde_json::from_str(&init.text())?;
     let upload_id = init_json["upload_id"].as_str().unwrap().to_owned();
 
-    app.post(format!("/admin/uploads/{upload_id}/chunk"))
+    app.post(format!("/kosbiru/admin/uploads/{upload_id}/chunk"))
         .acting_as(&admin)
         .attach("chunk", Attachment::from_data(b"hello".as_slice(), "part0"))
         .form([("index", "0")])
         .await
         .assert_ok();
 
-    app.post(format!("/admin/uploads/{upload_id}/chunk"))
+    app.post(format!("/kosbiru/admin/uploads/{upload_id}/chunk"))
         .acting_as(&admin)
         .attach("chunk", Attachment::from_data(b"world".as_slice(), "part1"))
         .form([("index", "1")])
@@ -76,7 +133,7 @@ async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Applicatio
         .assert_ok();
 
     let complete = app
-        .post(format!("/admin/uploads/{upload_id}/complete"))
+        .post(format!("/kosbiru/admin/uploads/{upload_id}/complete"))
         .acting_as(&admin)
         .json(json!({
             "caption": "Video chunked",
@@ -92,11 +149,12 @@ async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Applicatio
     disk.assert_contents(&item.original_path, b"helloworld").await;
     queue.assert_pushed_where::<ProcessMediaItem>(move |job| job.media_item_id == item_id);
 
-    app.patch(format!("/admin/media/{item_id}"))
+    app.patch(format!("/kosbiru/admin/media/{item_id}"))
         .acting_as(&admin)
         .form([
             ("album_id", album_b.id.to_string()),
             ("caption", "Caption baru".to_owned()),
+            ("taken_at", "2026-12-17T14:30:00Z".to_owned()),
         ])
         .await
         .assert_redirect();
@@ -104,13 +162,14 @@ async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Applicatio
     let moved = MediaItem::find_or_fail(item_id).await?;
     assert_eq!(moved.album_id, album_b.id);
     assert_eq!(moved.caption.as_deref(), Some("Caption baru"));
+    assert!(moved.taken_at.is_some());
 
-    app.post(format!("/admin/media/{item_id}/reprocess"))
+    app.post(format!("/kosbiru/admin/media/{item_id}/reprocess"))
         .acting_as(&admin)
         .await
         .assert_redirect();
 
-    app.delete(format!("/admin/media/{item_id}"))
+    app.delete(format!("/kosbiru/admin/media/{item_id}"))
         .acting_as(&admin)
         .await
         .assert_redirect();
@@ -125,7 +184,7 @@ async fn admin_can_upload_via_chunks_update_reprocess_and_delete(app: Applicatio
 async fn admin_can_update_site_settings(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
 
-    app.put("/admin/settings")
+    app.put("/kosbiru/admin/settings")
         .acting_as(&admin)
         .form([
             ("welcome_title", "Kos Biru 2026"),
